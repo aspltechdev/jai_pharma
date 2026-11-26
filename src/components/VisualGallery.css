@@ -1,220 +1,499 @@
 
-/* Main gallery section */
+/* ==========================================
+   JAI PHARMACEUTICALS
+   PREMIUM PRODUCT GALLERY
+========================================== */
+
 .cl-gallery-section {
+  position: relative;
   width: 100%;
+  padding: 75px 4% 65px;
   box-sizing: border-box;
-  padding: 60px 24px;
-  background: #fefaf6;
   overflow: hidden;
+
+  background:
+    radial-gradient(
+      ellipse at 8% 25%,
+      rgba(210, 215, 200, 0.35),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 90% 15%,
+      rgba(226, 214, 196, 0.4),
+      transparent 40%
+    ),
+    linear-gradient(115deg, #f4f0e8, #fcfaf6 55%, #f5f0e8);
+}
+
+.cl-gallery-section::before {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 420px;
+  top: 100px;
+  left: -220px;
+  border-radius: 50%;
+  background: rgba(190, 193, 177, 0.18);
+  filter: blur(90px);
+  pointer-events: none;
 }
 
 .cl-gallery-container {
+  position: relative;
+  z-index: 1;
   width: 100%;
-  max-width: 1200px;
+  max-width: 1750px;
   margin: 0 auto;
 }
 
-/* Heading */
+/* ==========================================
+   HEADING
+========================================== */
+
 .cl-gallery-heading {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
+  margin-bottom: 42px;
 }
 
 .cl-gallery-eyebrow {
-  color: #a66c45;
+  display: inline-block;
+  margin-bottom: 17px;
+
+  color: #ad774e;
   font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 3px;
+  font-weight: 800;
+  letter-spacing: 4px;
 }
 
 .cl-gallery-title {
   margin: 0;
-  color: #29231f;
-  font-size: clamp(24px, 3vw, 34px);
-  font-weight: 700;
+  color: #252422;
+
+  font-size: clamp(30px, 3.2vw, 46px);
+  font-weight: 750;
+  line-height: 1.2;
+  letter-spacing: -1.6px;
 }
 
 .cl-gallery-description {
-  margin: 0;
-  color: #80766e;
-  font-size: 15px;
-  line-height: 1.6;
+  margin: 15px 0 0;
+  color: #89847d;
+
+  font-size: 16px;
+  line-height: 1.7;
+  font-weight: 400;
 }
 
-/* Carousel frame */
+/* ==========================================
+   CAROUSEL
+========================================== */
+
 .cl-gallery-carousel {
   position: relative;
   width: 100%;
-  margin-top: 32px;
 }
 
 .cl-gallery-viewport {
   width: 100%;
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+
+  padding: 5px 2px 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cl-gallery-viewport::-webkit-scrollbar {
+  display: none;
 }
 
 .cl-gallery-track {
   display: flex;
-  gap: 20px;
+  align-items: stretch;
+  gap: 25px;
   width: max-content;
-  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform;
 }
 
-/* Individual cards */
+/* ==========================================
+   PRODUCT CARDS
+========================================== */
+
 .cl-gallery-card {
   position: relative;
-  flex-shrink: 0;
-  width: 256px;
-  height: 310px;
+  flex: 0 0 clamp(275px, 24vw, 390px);
+  min-width: 0;
+
   overflow: hidden;
-  border-radius: 14px;
-  background: #eee4db;
+  border: 1px solid rgba(226, 220, 211, 0.7);
+  border-radius: 27px;
+
+  background: rgba(255, 255, 255, 0.94);
+
+  box-shadow:
+    0 8px 25px rgba(64, 50, 37, 0.035),
+    0 2px 5px rgba(64, 50, 37, 0.025);
+
+  scroll-snap-align: start;
+
+  transition:
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+}
+
+.cl-gallery-card:hover {
+  border-color: rgba(173, 119, 78, 0.3);
+
+  box-shadow:
+    0 20px 45px rgba(64, 50, 37, 0.09),
+    0 5px 12px rgba(64, 50, 37, 0.035);
+}
+
+/* ==========================================
+   IMAGE AREA
+========================================== */
+
+.cl-gallery-image-area {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  height: clamp(280px, 27vw, 390px);
+  padding: 30px;
+
+  box-sizing: border-box;
+  overflow: hidden;
+
+  background: linear-gradient(
+    145deg,
+    #ffffff 0%,
+    #fdfcfb 100%
+  );
 }
 
 .cl-gallery-image {
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.6s ease;
+
+  object-fit: contain;
+  object-position: center;
+
+  transform-origin: center;
 }
 
-.cl-gallery-card:hover .cl-gallery-image {
-  transform: scale(1.07);
-}
+/* SMALL BRAND LABEL */
 
-/* Image numbering */
-.cl-gallery-image-number {
+.cl-gallery-image-tag {
   position: absolute;
-  bottom: 14px;
-  left: 14px;
+  top: 19px;
+  left: 20px;
+
   padding: 7px 11px;
-  color: #fff;
-  font-size: 12px;
-  font-weight: 600;
-  background: rgba(30, 20, 15, 0.6);
-  border-radius: 20px;
+  border: 1px solid #eee8df;
+  border-radius: 30px;
+
+  background: rgba(255, 255, 255, 0.8);
+  color: #aa7955;
+
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 1.4px;
+
+  opacity: 0;
+  transform: translateY(5px);
+  transition: all 0.35s ease;
 }
 
-/* Left and right arrow buttons */
-.cl-gallery-arrow {
-  position: absolute;
-  top: 50%;
-  z-index: 5;
+.cl-gallery-card:hover .cl-gallery-image-tag {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ==========================================
+   CARD FOOTER
+========================================== */
+
+.cl-gallery-card-footer {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+
+  min-height: 94px;
+  padding: 17px 22px;
+
+  border-top: 1px solid #f0ece6;
+  box-sizing: border-box;
+  background: #fff;
+}
+
+.cl-gallery-image-number {
+  flex-shrink: 0;
+
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 44px;
-  padding: 0;
-  border: 1px solid #e0d4ca;
+
+  width: 43px;
+  height: 43px;
+
   border-radius: 50%;
-  background: #fff;
-  color: #39291f;
-  font-size: 24px;
-  line-height: 1;
-  cursor: pointer;
-  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.12);
-  transform: translateY(-50%);
+  background: #514e4b;
+  color: #fff;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  transition: all 0.35s ease;
+}
+
+.cl-gallery-card:hover .cl-gallery-image-number {
+  background: #a47754;
+  transform: scale(1.06);
+}
+
+.cl-gallery-image-title {
+  flex: 1;
+  min-width: 0;
+
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+
+  color: #373532;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+
+.cl-gallery-card-arrow {
+  flex-shrink: 0;
+  color: #393632;
+  font-size: 21px;
+
   transition:
-    background 0.3s ease,
     color 0.3s ease,
-    opacity 0.3s ease;
+    transform 0.3s ease;
+}
+
+.cl-gallery-card:hover .cl-gallery-card-arrow {
+  color: #a47754;
+  transform: translate(3px, -3px);
+}
+
+/* ==========================================
+   FLOATING NAVIGATION
+========================================== */
+
+.cl-gallery-arrow {
+  position: absolute;
+  top: 47%;
+  z-index: 5;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 60px;
+  height: 60px;
+  padding: 0;
+
+  border: 1px solid rgba(255,255,255,0.9);
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.96);
+  color: #302c27;
+
+  font-size: 25px;
+  cursor: pointer;
+
+  box-shadow: 0 8px 30px rgba(40, 32, 25, 0.13);
+
+  transform: translateY(-50%);
+  transition: all 0.35s ease;
 }
 
 .cl-gallery-arrow-left {
-  left: 12px;
+  left: 13px;
 }
 
 .cl-gallery-arrow-right {
-  right: 12px;
+  right: 13px;
 }
 
 .cl-gallery-arrow:hover:not(:disabled) {
-  background: #39291f;
+  background: #4a4036;
   color: #fff;
+  transform: translateY(-50%) scale(1.08);
 }
 
 .cl-gallery-arrow:disabled {
-  opacity: 0.35;
-  cursor: not-allowed;
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* Progress indicator */
-.cl-gallery-progress {
+/* ==========================================
+   BOTTOM PROGRESS
+========================================== */
+
+.cl-gallery-bottom {
   display: flex;
   align-items: center;
-  gap: 14px;
-  margin-top: 25px;
-  color: #6e5a4b;
-  font-size: 12px;
-  font-weight: 600;
+  gap: 25px;
+
+  margin-top: 23px;
 }
 
-.cl-gallery-progress-track {
+.cl-gallery-progress {
   flex: 1;
   height: 3px;
   overflow: hidden;
-  background: #e5d9cf;
-  border-radius: 5px;
+  border-radius: 10px;
+
+  background: #e6ded4;
 }
 
 .cl-gallery-progress-fill {
   height: 100%;
-  background: #9c6b49;
-  border-radius: 5px;
-  transition: width 0.4s ease;
+  border-radius: inherit;
+  background: linear-gradient(
+    90deg,
+    #a47754,
+    #c69b75
+  );
 }
 
-/* Tablet */
-@media (max-width: 768px) {
+.cl-gallery-count {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  color: #5d5147;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.cl-gallery-count-divider {
+  color: #b8a99b;
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 900px) {
   .cl-gallery-section {
-    padding: 45px 20px;
+    padding: 65px 4%;
   }
 
   .cl-gallery-card {
-    width: 240px;
-    height: 290px;
-  }
-}
-
-/* Mobile */
-@media (max-width: 480px) {
-  .cl-gallery-section {
-    padding: 35px 14px;
+    flex-basis: 310px;
   }
 
-  .cl-gallery-title {
-    font-size: 23px;
-  }
-
-  .cl-gallery-description {
-    font-size: 13px;
-  }
-
-  .cl-gallery-card {
-    width: 220px;
-    height: 260px;
-  }
-
-  .cl-gallery-track {
-    gap: 16px;
+  .cl-gallery-image-area {
+    height: 330px;
   }
 
   .cl-gallery-arrow {
-    width: 36px;
-    height: 36px;
-    font-size: 20px;
+    width: 49px;
+    height: 49px;
+    font-size: 21px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .cl-gallery-section {
+    padding: 50px 16px;
+  }
+
+  .cl-gallery-heading {
+    margin-bottom: 28px;
+  }
+
+  .cl-gallery-eyebrow {
+    font-size: 10px;
+    letter-spacing: 3px;
+  }
+
+  .cl-gallery-title {
+    font-size: 29px;
+    line-height: 1.25;
+    letter-spacing: -0.9px;
+  }
+
+  .cl-gallery-description {
+    margin-top: 11px;
+    font-size: 13px;
+  }
+
+  .cl-gallery-track {
+    gap: 15px;
+  }
+
+  .cl-gallery-card {
+    flex-basis: 285px;
+    border-radius: 21px;
+  }
+
+  .cl-gallery-image-area {
+    height: 285px;
+    padding: 23px;
+  }
+
+  .cl-gallery-card-footer {
+    min-height: 78px;
+    padding: 13px 15px;
+    gap: 11px;
+  }
+
+  .cl-gallery-image-number {
+    width: 37px;
+    height: 37px;
+    font-size: 11px;
+  }
+
+  .cl-gallery-image-title {
+    font-size: 13px;
+  }
+
+  .cl-gallery-arrow {
+    width: 43px;
+    height: 43px;
+    font-size: 19px;
   }
 
   .cl-gallery-arrow-left {
-    left: 8px;
+    left: 7px;
   }
 
   .cl-gallery-arrow-right {
-    right: 8px;
+    right: 7px;
+  }
+
+  .cl-gallery-bottom {
+    margin-top: 18px;
+    gap: 15px;
+  }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+  .cl-gallery-viewport {
+    scroll-behavior: auto;
+  }
+
+  .cl-gallery-card,
+  .cl-gallery-image,
+  .cl-gallery-arrow {
+    transition: none !important;
   }
 }

@@ -48,6 +48,7 @@ function App() {
       <section id="products"><Products /></section>
       <section id="gallery"><CloserLook /></section>
       <section id="contact"><Contact /></section>
+   
       
       <Footer />
       <FloatingWhatsApp />
